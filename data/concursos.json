@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-05T02:52:54.269044+00:00",
+  "atualizado_em": "2026-12-05T17:55:13.972085+00:00",
   "fontes": [
     {
       "nome": "Concursos no Brasil",
@@ -12,6 +12,21 @@
   ],
   "total": 120,
   "concursos": [
+    {
+      "id": "76096397f4f7",
+      "titulo": "Oxxo fará plantão de entrevistas com diversas vagas na segunda (7)",
+      "orgao": "Oxxo fará plantão de entrevistas com diversas vagas na segunda (7)",
+      "uf": "",
+      "status": "aberto",
+      "nivel": "fundamental",
+      "vagas": null,
+      "salario": "",
+      "resumo": "O processo seletivo visa contratar novos atendentes de loja, com exigência de ensino fundamental completo e disponibilidade de horário",
+      "link": "https://jcconcursos.uol.com.br/noticia/empregos/oxxo-fara-plantao-de-entrevistas-com-diversas-vagas-na-segunda-7-146949",
+      "fonte": "JC Concursos",
+      "data": "2026-12-05T08:20:41+00:00",
+      "tem_edital": false
+    },
     {
       "id": "c7d004616e88",
       "titulo": "Processo seletivo FUNSAUD de Dourados, MS: Edital e Inscrição",
@@ -1796,21 +1811,6 @@
       "fonte": "Concursos no Brasil",
       "data": "2026-12-01T17:36:00+00:00",
       "tem_edital": true
-    },
-    {
-      "id": "ee1cab417fb4",
-      "titulo": "Prefeitura de Ribeirão das Neves, MG, anuncia processo seletivo",
-      "orgao": "Prefeitura de Ribeirão das Neves, MG, anuncia processo seletivo",
-      "uf": "MG",
-      "status": "aberto",
-      "nivel": "",
-      "vagas": null,
-      "salario": "",
-      "resumo": "Processo seletivo Prefeitura de Ribeirão das Neves, no estado de Minas Gerais, foi publicado para contratações temporárias de profissionais.",
-      "link": "https://concursosnobrasil.com/concursos/mg/2026/12/01/prefeitura-de-ribeirao-das-neves-mg-anuncia-processo-seletivo/",
-      "fonte": "Concursos no Brasil",
-      "data": "2026-12-01T17:28:06+00:00",
-      "tem_edital": false
     }
   ]
 }
