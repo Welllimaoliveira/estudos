@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-12T02:24:24.421595+00:00",
+  "atualizado_em": "2026-12-13T01:06:18.983098+00:00",
   "fontes": [
     {
       "nome": "Concursos no Brasil",
@@ -12,6 +12,21 @@
   ],
   "total": 120,
   "concursos": [
+    {
+      "id": "bc93f2c2a17b",
+      "titulo": "Novo edital da Prefeitura de Guarulhos SP traz vagas em diversas secretarias",
+      "orgao": "Novo edital da Prefeitura de Guarulhos SP traz vagas em diversas secretarias",
+      "uf": "",
+      "status": "aberto",
+      "nivel": "superior",
+      "vagas": null,
+      "salario": "",
+      "resumo": "Saiu novo edital da Prefeitura de Guarulhos (SP) com vagas para candidatos do nível superior; confira a lista de requisitos exigidos",
+      "link": "https://jcconcursos.uol.com.br/noticia/empregos/novo-edital-da-prefeitura-de-guarulhos-sp-traz-vagas-em-diversas-secretarias-147093",
+      "fonte": "JC Concursos",
+      "data": "2026-12-12T08:08:01+00:00",
+      "tem_edital": true
+    },
     {
       "id": "f348d3d6ba64",
       "titulo": "Fundação InoversaSul (SC) publica seleção com 32 vagas",
@@ -1795,21 +1810,6 @@
       "link": "https://concursosnobrasil.com/concursos/es/2026/12/08/seletivo-prefeitura-de-vitoria-es-editais-e-inscricoes/",
       "fonte": "Concursos no Brasil",
       "data": "2026-12-08T17:09:30+00:00",
-      "tem_edital": false
-    },
-    {
-      "id": "f9943ae1de33",
-      "titulo": "Prefeitura de Bocaina do Sul, SC, realiza processo seletivo",
-      "orgao": "Prefeitura de Bocaina do Sul, SC, realiza processo seletivo",
-      "uf": "SC",
-      "status": "aberto",
-      "nivel": "",
-      "vagas": null,
-      "salario": "",
-      "resumo": "Processo seletivo Prefeitura de Bocaina do Sul, Santa Catarina, recebe inscrições eletrônicas pelo Instituto Legalle.",
-      "link": "https://concursosnobrasil.com/concursos/sc/2026/12/08/prefeitura-de-bocaina-do-sul-sc-realiza-processo-seletivo/",
-      "fonte": "Concursos no Brasil",
-      "data": "2026-12-08T16:52:14+00:00",
       "tem_edital": false
     }
   ]
