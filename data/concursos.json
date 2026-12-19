@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-19T00:25:41.022012+00:00",
+  "atualizado_em": "2026-12-19T14:57:30.523209+00:00",
   "fontes": [
     {
       "nome": "Concursos no Brasil",
@@ -12,6 +12,21 @@
   ],
   "total": 120,
   "concursos": [
+    {
+      "id": "14c37394d3f5",
+      "titulo": "Sabesp abriu novos processos seletivos para preencher 39 vagas",
+      "orgao": "Sabesp abriu novos processos seletivos para preencher 39 vagas",
+      "uf": "",
+      "status": "aberto",
+      "nivel": "",
+      "vagas": 39,
+      "salario": "",
+      "resumo": "Os recentes processos seletivos da Sabesp oferecem vagas em diferentes cargos e campos de atuação. Veja os cargos disponíveis",
+      "link": "https://jcconcursos.uol.com.br/noticia/empregos/sabesp-abriu-novos-processos-seletivos-para-preencher-39-vagas-147220",
+      "fonte": "JC Concursos",
+      "data": "2026-12-19T08:33:24+00:00",
+      "tem_edital": false
+    },
     {
       "id": "fff3a5f6c886",
       "titulo": "Processo seletivo Prefeitura de Peritiba (SC): edital e inscrição",
@@ -1796,21 +1811,6 @@
       "fonte": "JC Concursos",
       "data": "2026-12-16T15:35:34+00:00",
       "tem_edital": false
-    },
-    {
-      "id": "9177ec4f1d42",
-      "titulo": "Concurso Bombeiros PR: formada comissão para novo edital de soldado",
-      "orgao": "Bombeiros PR",
-      "uf": "",
-      "status": "aberto",
-      "nivel": "superior",
-      "vagas": null,
-      "salario": "R$ 2",
-      "resumo": "Concurso Bombeiros PR (Corpo de Bombeiros do Estado do Paraná) será destinado a quem possui formação de nível superior, com inicial de R$ 2,5 mil",
-      "link": "https://jcconcursos.uol.com.br/noticia/concursos/concurso-bombeiros-pr-formada-comissao-para-novo-edital-de-soldado-147167",
-      "fonte": "JC Concursos",
-      "data": "2026-12-16T15:29:44+00:00",
-      "tem_edital": true
     }
   ]
 }
