@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-19T23:50:47.260063+00:00",
+  "atualizado_em": "2026-12-20T15:12:56.130586+00:00",
   "fontes": [
     {
       "nome": "Concursos no Brasil",
@@ -12,6 +12,21 @@
   ],
   "total": 120,
   "concursos": [
+    {
+      "id": "3cc700d237c3",
+      "titulo": "Concurso PGE BA: editais são publicados com 135 vagas",
+      "orgao": "PGE BA: editais são",
+      "uf": "BA",
+      "status": "aberto",
+      "nivel": "superior",
+      "vagas": 135,
+      "salario": "R$ 11.256,87",
+      "resumo": "PGE BA abre concurso para níveis médio e superior com salários de até R$ 11.256,87 e será organizado pela Fundação Carlos Chagas (FCC).",
+      "link": "https://concursosnobrasil.com/concursos/ba/2026/12/19/concurso-pge-ba-editais-sao-publicados-com-135-vagas/",
+      "fonte": "Concursos no Brasil",
+      "data": "2026-12-20T00:10:50+00:00",
+      "tem_edital": false
+    },
     {
       "id": "14c37394d3f5",
       "titulo": "Sabesp abriu novos processos seletivos para preencher 39 vagas",
@@ -1795,21 +1810,6 @@
       "link": "https://concursosnobrasil.com/concursos/mt/2026/12/16/processo-seletivo-prefeitura-de-campinapolis-mt-possui-82-vagas/",
       "fonte": "Concursos no Brasil",
       "data": "2026-12-16T15:53:42+00:00",
-      "tem_edital": false
-    },
-    {
-      "id": "1ea9c4377dad",
-      "titulo": "Concurso da Unesp abre inscrições para cargos de níveis médio e técnico",
-      "orgao": "Unesp",
-      "uf": "",
-      "status": "aberto",
-      "nivel": "",
-      "vagas": null,
-      "salario": "",
-      "resumo": "Os três editais do concurso da Unesp (Universidade Estadual Paulista \"Júlio de Mesquita Filho\") reúnem ofertas nas cidades de Bauru, Dracena e São José dos Campos",
-      "link": "https://jcconcursos.uol.com.br/noticia/concursos/concurso-da-unesp-abre-inscricoes-para-cargos-de-niveis-medio-e-tecnico-147168",
-      "fonte": "JC Concursos",
-      "data": "2026-12-16T15:35:34+00:00",
       "tem_edital": false
     }
   ]
