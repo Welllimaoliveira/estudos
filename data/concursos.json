@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-25T01:16:49.413401+00:00",
+  "atualizado_em": "2026-12-25T16:30:58.956829+00:00",
   "fontes": [
     {
       "nome": "Concursos no Brasil",
@@ -12,6 +12,21 @@
   ],
   "total": 120,
   "concursos": [
+    {
+      "id": "63b47cf4dc11",
+      "titulo": "Trabalhe na Oxxo: empresa mexicana tem muitas vagas abertas em São Paulo",
+      "orgao": "Trabalhe na Oxxo: empresa mexicana",
+      "uf": "",
+      "status": "aberto",
+      "nivel": "",
+      "vagas": null,
+      "salario": "",
+      "resumo": "A rede de mercados Oxxo está com diversos processos seletivos abertos para preencher vagas em todas as regiões de São Paulo",
+      "link": "https://jcconcursos.uol.com.br/noticia/empregos/trabalhe-na-oxxo-empresa-mexicana-tem-muitas-vagas-abertas-em-sao-paulo-147307",
+      "fonte": "JC Concursos",
+      "data": "2026-12-25T15:53:19+00:00",
+      "tem_edital": false
+    },
     {
       "id": "c930d3e56f22",
       "titulo": "Concurso Prefeitura de São João da Canabrava PI tem 22 vagas",
@@ -1796,21 +1811,6 @@
       "fonte": "JC Concursos",
       "data": "2026-12-22T11:37:01+00:00",
       "tem_edital": false
-    },
-    {
-      "id": "837ca75185e2",
-      "titulo": "Concurso da SEDF: saiu edital com 10.604 vagas e salários até R$ 6,7 mil",
-      "orgao": "SEDF",
-      "uf": "",
-      "status": "aberto",
-      "nivel": "superior",
-      "vagas": 10604,
-      "salario": "R$ 6",
-      "resumo": "O concurso da SEDF (Secretaria de Educação do Distrito Federal) abre chances para nível superior nas carreiras do magistério público e políticas públicas e gestão educacional",
-      "link": "https://jcconcursos.uol.com.br/noticia/concursos/concurso-da-sedf-saiu-edital-com-10604-vagas-147254",
-      "fonte": "JC Concursos",
-      "data": "2026-12-22T11:34:46+00:00",
-      "tem_edital": true
     }
   ]
 }
