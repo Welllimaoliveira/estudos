@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-25T16:30:58.956829+00:00",
+  "atualizado_em": "2026-12-26T01:06:26.062758+00:00",
   "fontes": [
     {
       "nome": "Concursos no Brasil",
@@ -12,6 +12,21 @@
   ],
   "total": 120,
   "concursos": [
+    {
+      "id": "a9f573775c86",
+      "titulo": "Prefeitura de São Gonçalo do Piauí abre 49 vagas em concurso",
+      "orgao": "Prefeitura de São Gonçalo do Piauí",
+      "uf": "PI",
+      "status": "aberto",
+      "nivel": "superior",
+      "vagas": 49,
+      "salario": "R$ 8.000,00",
+      "resumo": "Prefeitura de São Gonçalo do Piauí lança concurso com vencimento inicial de até R$ 8.000,00 e vagas de níveis médio e superior.",
+      "link": "https://concursosnobrasil.com/concursos/pi/2026/12/25/prefeitura-de-sao-goncalo-do-piaui-abre-49-vagas-em-concurso/",
+      "fonte": "Concursos no Brasil",
+      "data": "2026-12-25T17:33:11+00:00",
+      "tem_edital": false
+    },
     {
       "id": "63b47cf4dc11",
       "titulo": "Trabalhe na Oxxo: empresa mexicana tem muitas vagas abertas em São Paulo",
@@ -1795,21 +1810,6 @@
       "link": "https://jcconcursos.uol.com.br/noticia/concursos/concurso-trf-senado-aprova-projeto-que-cria-2452-vagas-efetivas-e-comissionadas-147256",
       "fonte": "JC Concursos",
       "data": "2026-12-22T11:55:27+00:00",
-      "tem_edital": false
-    },
-    {
-      "id": "b575e30f34d5",
-      "titulo": "Itaú tem 97 vagas abertas em plena semana do Natal; veja como se inscrever",
-      "orgao": "Itaú",
-      "uf": "",
-      "status": "aberto",
-      "nivel": "",
-      "vagas": 97,
-      "salario": "",
-      "resumo": "Atualmente, o Itaú oferece vagas para especialistas, analistas, estagiários, consultores, líderes, desenvolvedores, entre outros cargos",
-      "link": "https://jcconcursos.uol.com.br/noticia/empregos/itau-tem-97-vagas-abertas-em-plena-semana-do-natal-veja-como-se-inscrever-147253",
-      "fonte": "JC Concursos",
-      "data": "2026-12-22T11:37:01+00:00",
       "tem_edital": false
     }
   ]
