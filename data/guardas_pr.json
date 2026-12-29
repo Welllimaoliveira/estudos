@@ -63,7 +63,7 @@
     {
       "id": "portugues",
       "nome": "Língua Portuguesa",
-      "banco": "Português",
+      "banco": ["Português"],
       "topicos": [
         "Análise e interpretação de texto (ideia central, argumentação, inferências, estrutura)",
         "Elementos de coesão",
@@ -79,7 +79,7 @@
     {
       "id": "matematica",
       "nome": "Matemática",
-      "banco": "Raciocínio lógico",
+      "banco": ["Matemática", "Raciocínio lógico"],
       "topicos": [
         "Operações fundamentais; números naturais, racionais e frações",
         "Teoria dos conjuntos; MMC e MDC",
@@ -96,7 +96,7 @@
     {
       "id": "gerais",
       "nome": "Conhecimentos Gerais",
-      "banco": "",
+      "banco": [],
       "topicos": [
         "Aspectos geográficos, históricos, econômicos, sociais e políticos do Brasil, do Paraná e de Sengés",
         "Atualidades do município, do estado, do Brasil e do mundo",
@@ -106,7 +106,7 @@
     {
       "id": "especificos",
       "nome": "Conhecimentos Específicos",
-      "banco": "Direito Constitucional",
+      "banco": ["Conhecimentos Específicos", "Direito Constitucional"],
       "topicos": [
         "Direitos e garantias fundamentais (CF, arts. 5º e 6º)",
         "Poder Executivo: forma e sistema de governo",

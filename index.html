@@ -984,8 +984,9 @@ SCREENS.gmpr = {
     if(!d){ root.append(el(`<div class="loading">Não consegui carregar a trilha.</div>`)); return; }
     const po = d.prova_objetiva;
     const qs = (DATA.questoes?.questoes || []).filter(q=>q.concurso==="Guarda Municipal");
-    const nomes = d.conteudo.map(c=>c.banco).filter(Boolean);
+    const nomes = d.conteudo.flatMap(c=>c.banco);
     const treino = qs.filter(q=>nomes.includes(q.disciplina));
+    const unifil = treino.filter(q=>q.banca==="Instituto UniFil");
     root.append(el(`
       <div>
         <div class="card">
@@ -1009,8 +1010,9 @@ SCREENS.gmpr = {
         </div>
         <div class="card">
           <h3>🎯 Treinar</h3>
-          <p class="mut small">${treino.length} questões reais de Português, Raciocínio lógico e Direito Constitucional da Guarda Municipal de <b>Vitória (FGV)</b>. Ainda não há provas da UniFil no banco.</p>
-          <button class="btn primary wide" id="gmSim">Fazer simulado</button>
+          <p class="mut small"><b>UniFil:</b> ${unifil.length} questões da Guarda Municipal de Fazenda Rio Grande (2023), a mesma banca de Sengés. <b>Completo:</b> soma as questões da Guarda de Vitória (FGV), ${treino.length} no total.</p>
+          <button class="btn primary wide" id="gmSim">Simulado UniFil (${unifil.length})</button>
+          <button class="btn wide" id="gmSimTodos" style="margin-top:8px">Simulado completo (${treino.length})</button>
         </div>
         <div id="gmConteudo"></div>
       </div>`));
@@ -1030,17 +1032,20 @@ SCREENS.gmpr = {
       </div>`));
     });
 
-    $("#gmSim").onclick = ()=>{
-      if(!treino.length){ toast("Banco de questões indisponível."); return; }
-      startSession(shuffle(treino).map(toSession), { mode:"simulado", titulo:"Simulado GM PR", corrigirNaHora:false });
+    const simular = (lista, titulo)=>{
+      if(!lista.length){ toast("Banco de questões indisponível."); return; }
+      startSession(lista.map(toSession), { mode:"simulado", titulo, corrigirNaHora:false });
     };
+    // UniFil na ordem da prova (Português, Matemática, Específicos); o completo, embaralhado.
+    $("#gmSim").onclick = ()=> simular([...unifil].sort((a,b)=>a.item_original-b.item_original), "Simulado UniFil");
+    $("#gmSimTodos").onclick = ()=> simular(shuffle(treino), "Simulado GM PR");
 
     const wrap = $("#gmConteudo");
     d.conteudo.forEach(c=>{
       const key = "gmpr-"+c.id;
       const checks = S.trilhaCheck[key] || {};
       const done = c.topicos.filter((_,i)=>checks[i]).length;
-      const doBanco = qs.filter(q=>q.disciplina===c.banco);
+      const doBanco = qs.filter(q=>c.banco.includes(q.disciplina));
       const card = el(`<div class="card">
         <div class="row"><h3 class="grow">${esc(c.nome)}</h3><span class="pill ${done===c.topicos.length?"green":"muted"}">${done}/${c.topicos.length}</span></div>
         <div class="progressbar" style="margin:8px 0"><i style="width:${done/c.topicos.length*100}%"></i></div>
@@ -1118,6 +1123,86 @@ function limparBaralho(o){
   };
 }
 
+/* ---- importar cartões prontos: .json do site, Anki (texto), Excel (CSV) ou texto colado ---- */
+// Divide o texto em linhas e colunas. Aspas no começo do campo protegem separador e quebra de linha.
+function linhasSep(txt, sep){
+  const linhas=[]; let linha=[], campo="", aspas=false;
+  for(let i=0;i<txt.length;i++){
+    const c=txt[i];
+    if(aspas){
+      if(c!=='"') campo+=c;
+      else if(txt[i+1]==='"'){ campo+='"'; i++; }
+      else aspas=false;
+    }
+    else if(c==='"' && !campo.trim()){ aspas=true; campo=""; }
+    else if(c===sep){ linha.push(campo); campo=""; }
+    else if(c==="\n"){ linha.push(campo); linhas.push(linha); linha=[]; campo=""; }
+    else if(c!=="\r") campo+=c;
+  }
+  linha.push(campo); linhas.push(linha);
+  return linhas;
+}
+// O Anki exporta os campos com HTML; aqui vira texto puro (o DOMParser não executa nem carrega nada).
+function semHTML(t){
+  const h = t.replace(/\[sound:[^\]]*\]/g,"").replace(/\n/g,"<br>").replace(/<br\s*\/?>|<\/(div|p|li)>/gi,"\n");
+  return new DOMParser().parseFromString(h,"text/html").body.textContent.replace(/\u00a0/g," ");
+}
+function lerCartoes(texto, csv){
+  texto = texto.replace(/^\uFEFF/,"");
+  // cabeçalho do Anki: linhas "#chave:valor" no topo
+  const meta = {};
+  let corpo = texto, m;
+  while((m = corpo.match(/^#([a-z ]+):([^\r\n]*)\r?\n/i))){ meta[m[1].toLowerCase()] = m[2].trim(); corpo = corpo.slice(m[0].length); }
+  const nomes = { tab:"\t", semicolon:";", comma:",", pipe:"|" };
+  const primeira = corpo.split("\n").find(l=>l.trim()) || "";
+  const sep = nomes[(meta.separator||"").toLowerCase()]
+    || (primeira.includes("\t") ? "\t" : primeira.includes(";") ? ";" : csv ? "," : ";");
+  // colunas do Anki que não são frente nem verso
+  const fora = Object.keys(meta).filter(k=>/^(guid|notetype|deck|tags) column$/.test(k)).map(k=>+meta[k]-1);
+  const html = meta.html==="true" || /<(br|div|p|b|i|u|span|ul|ol|li|strong|em|img)\b[^>]*>/i.test(corpo);
+  const cards=[]; let ignorados=0;
+  linhasSep(corpo, sep).forEach((cols,n)=>{
+    cols = cols.filter((c,i)=>!fora.includes(i)).map(c=>(html?semHTML(c):c).trim());
+    while(cols.length && !cols[cols.length-1]) cols.pop();
+    if(!cols.length) return;
+    const frente = cols[0];
+    const verso = sep==="\t" ? (cols[1]||"") : cols.slice(1).join(sep+" ").trim();
+    if(n===0 && /^(frente|pergunta|front|question)$/i.test(frente)) return;   // linha de título
+    if(!frente || !verso){ ignorados++; return; }
+    cards.push({ id:novoId(), frente:frente.slice(0,1000), verso:verso.slice(0,2000), cor:"", caixa:0, prox:"" });
+  });
+  return { cards, ignorados };
+}
+// Lê um arquivo e devolve {baralho, ignorados} ou {erro}.
+async function lerArquivoCartoes(f){
+  const ext = (f.name.split(".").pop()||"").toLowerCase();
+  if(["apkg","colpkg"].includes(ext)) return { erro:"No Anki, use Exportar → Notas em texto simples (.txt)." };
+  if(["xlsx","xls","ods"].includes(ext)) return { erro:"Na planilha, use Salvar como → CSV e importe o .csv." };
+  if(f.size > 2e6) return { erro:"Arquivo grande demais (máximo 2 MB)." };
+  const bytes = new Uint8Array(await f.arrayBuffer());
+  let texto;
+  if(bytes[0]===0xFF && bytes[1]===0xFE) texto = new TextDecoder("utf-16le").decode(bytes);
+  else{
+    // o Excel em português costuma salvar CSV em windows-1252
+    try{ texto = new TextDecoder("utf-8",{fatal:true}).decode(bytes); }
+    catch(e){ texto = new TextDecoder("windows-1252").decode(bytes); }
+  }
+  const nome = f.name.replace(/\.[^.]+$/,"").slice(0,60);
+  let o, ignorados=0;
+  if(ext==="json"){
+    try{ o = JSON.parse(texto.replace(/^\uFEFF/,"")); }catch(e){ return { erro:"Arquivo .json inválido." }; }
+    if(Array.isArray(o)) o = { nome, cards:o };
+  } else {
+    const r = lerCartoes(texto, ext==="csv");
+    o = { nome, cards:r.cards }; ignorados = r.ignorados;
+  }
+  const baralho = limparBaralho(o);
+  if(!baralho || !baralho.cards.length) return { erro:"Não achei cartões. Cada linha precisa ter frente ; verso." };
+  return { baralho, ignorados: ignorados + Math.max(0, o.cards.length - baralho.cards.length) };
+}
+const resumoImport = (n, ignorados)=> `${n} ${n===1?"cartão importado":"cartões importados"}` + (ignorados ? `; linhas ignoradas: ${ignorados}.` : ".");
+const FC_ACEITA = ".json,.txt,.csv,.tsv,.apkg,.colpkg,.xlsx,.xls,.ods";
+
 SCREENS.flashcards = {
   sub:"seus flashcards",
   cor: FC_CORES[0],
@@ -1130,8 +1215,13 @@ SCREENS.flashcards = {
           <input class="field" id="fcNome" maxlength="60" placeholder="Nome do novo baralho (ex.: ECA, Crase)">
           <div class="swatches" id="fcCor"></div>
           <button class="btn primary wide" id="fcCriar">Criar baralho</button>
-          <label class="btn wide ghost" style="display:block;text-align:center;margin-top:8px">Importar baralho (.json)
-            <input type="file" id="fcImp" accept=".json,application/json" class="hidden"></label>
+        </div>
+        <div class="card">
+          <h3>📥 Importar cartões prontos</h3>
+          <p class="mut small">Traga o que você já fez: arquivo exportado do Anki (.txt), planilha salva como CSV, texto com uma linha por cartão (<b>frente ; verso</b>) ou um baralho .json deste site, inclusive o que um colega te mandar.</p>
+          <label class="btn wide" style="display:block;text-align:center">Escolher arquivo
+            <input type="file" id="fcImp" accept="${FC_ACEITA}" class="hidden"></label>
+          <button class="btn wide ghost" id="fcModelo" style="margin-top:8px">Baixar modelo para preencher no Excel</button>
         </div>
         <div id="fcList"></div>
       </div>`));
@@ -1145,10 +1235,19 @@ SCREENS.flashcards = {
     };
     $("#fcImp").onchange = async e=>{
       const f = e.target.files[0]; if(!f) return;
-      let b = null;
-      try{ b = limparBaralho(JSON.parse(await f.text())); }catch(err){}
-      if(!b){ toast("Arquivo de baralho inválido."); return; }
-      S.baralhos.push(b); salvarFC(); render_();
+      const r = await lerArquivoCartoes(f);
+      e.target.value = "";
+      if(r.erro){ toast(r.erro); return; }
+      S.baralhos.push(r.baralho);
+      if(!salvarFC()){ S.baralhos.pop(); return; }
+      render_(); toast(resumoImport(r.baralho.cards.length, r.ignorados));
+    };
+    $("#fcModelo").onclick = ()=>{
+      const csv = "\uFEFFfrente;verso\r\nAté que idade o ECA considera criança?;Até 12 anos incompletos\r\nQual artigo da Constituição trata da segurança pública?;Art. 144\r\n";
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+      a.download = "modelo-flashcards.csv";
+      a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
     };
     const list = $("#fcList");
     if(!S.baralhos.length) list.innerHTML = `<p class="mut small">Nenhum baralho ainda.</p>`;
@@ -1194,9 +1293,11 @@ SCREENS.baralho = {
             <button class="btn primary grow" id="cSalvar">${atual?"Salvar":"Adicionar"}</button>
             ${atual?`<button class="btn" id="cCancel">Cancelar</button>`:""}
           </div>
-          <details style="margin-top:12px"><summary class="small mut">Colar vários de uma vez</summary>
-            <textarea class="field" id="cLote" rows="4" placeholder="uma linha por cartão: frente ; verso" style="margin-top:8px"></textarea>
+          <details style="margin-top:12px"><summary class="small mut">Colar ou importar vários de uma vez</summary>
+            <textarea class="field" id="cLote" rows="4" placeholder="uma linha por cartão: frente ; verso (pode colar direto do Excel)" style="margin-top:8px"></textarea>
             <button class="btn wide" id="cLoteOk" style="margin-top:8px">Adicionar todos</button>
+            <label class="btn wide ghost" style="display:block;text-align:center;margin-top:8px">Importar arquivo para este baralho
+              <input type="file" id="cImp" accept="${FC_ACEITA}" class="hidden"></label>
           </details>
         </div>
 
@@ -1232,15 +1333,23 @@ SCREENS.baralho = {
       if(salvarFC()){ redesenhar(); toast("Cartão salvo."); }
     };
     if(atual) $("#cCancel").onclick = ()=>{ this.edit=null; redesenhar(); };
+    const juntar = (cards, ignorados)=>{
+      const antes = b.cards.length;
+      b.cards.push(...cards.slice(0, Math.max(0, 2000-antes)));
+      const n = b.cards.length - antes;
+      if(!salvarFC()){ b.cards.length = antes; return; }
+      redesenhar(); toast(resumoImport(n, ignorados + cards.length - n));
+    };
     $("#cLoteOk").onclick = ()=>{
-      let n = 0;
-      $("#cLote").value.split("\n").forEach(l=>{
-        const i = l.indexOf(";"); if(i<0) return;
-        const f = l.slice(0,i).trim().slice(0,1000), v = l.slice(i+1).trim().slice(0,2000);
-        if(f && v){ b.cards.push({ id:novoId(), frente:f, verso:v, cor:"", caixa:0, prox:"" }); n++; }
-      });
-      if(!n){ toast("Use o formato: frente ; verso"); return; }
-      if(salvarFC()){ redesenhar(); toast(`${n} cartões adicionados.`); }
+      const r = lerCartoes($("#cLote").value, false);
+      if(!r.cards.length){ toast("Use o formato: frente ; verso"); return; }
+      juntar(r.cards, r.ignorados);
+    };
+    $("#cImp").onchange = async e=>{
+      const f = e.target.files[0]; if(!f) return;
+      const r = await lerArquivoCartoes(f);
+      e.target.value = "";
+      if(r.erro) toast(r.erro); else juntar(r.baralho.cards, r.ignorados);
     };
 
     const nome=$("#bNome"), icone=$("#bIcone");
