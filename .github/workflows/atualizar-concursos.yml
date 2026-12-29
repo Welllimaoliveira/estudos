@@ -32,8 +32,12 @@ jobs:
       - name: Ler feeds e gerar data/concursos.json
         run: python scripts/atualizar_concursos.py
 
+      - name: Prazos do Paraná (data/concursos_pr.json)
+        continue-on-error: true
+        run: python scripts/atualizar_concursos_pr.py
+
       - name: Commitar
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore: atualiza lista de concursos"
-          file_pattern: "data/concursos.json"
+          file_pattern: "data/concursos.json data/concursos_pr.json"

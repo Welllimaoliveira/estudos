@@ -1,0 +1,132 @@
+{
+  "_comentario": "Trilha Guarda Municipal PR. Curado à mão: conferir no diário oficial antes de mudar datas.",
+  "conferido_em": "2026-12-29",
+  "guardas": [
+    {
+      "id": "senges",
+      "cidade": "Sengés",
+      "situacao": "aberto",
+      "inscricao_ate": "2027-01-08T15:00:00-03:00",
+      "prova": "2027-01-31",
+      "vagas": "13 + cadastro de reserva (8 ampla, 3 mulheres, 1 PcD, 1 negros)",
+      "salario": "R$ 5.097,76",
+      "taxa": "R$ 100,00",
+      "banca": "Instituto UniFil",
+      "fonte_nome": "Edital de reabertura (Prefeitura de Sengés)",
+      "fonte": "https://www.senges.pr.gov.br/portal/concursos/?download=1&id=872",
+      "nota": "Ensino médio, CNH A/B, de 18 a 50 anos."
+    },
+    {
+      "id": "mandaguacu",
+      "cidade": "Mandaguaçu",
+      "situacao": "previsto",
+      "vagas": "20 + cadastro de reserva",
+      "salario": "R$ 2.500 iniciais",
+      "banca": "não definida",
+      "fonte_nome": "Implacável Concursos (site de curso)",
+      "fonte": "https://implacavelconcursos.com.br/concurso-gcm-mandaguacu-pr-comissao-formada/",
+      "nota": "Comissão do concurso nomeada, sem edital publicado. Confirme no diário oficial do município."
+    },
+    {
+      "id": "sjp",
+      "cidade": "São José dos Pinhais",
+      "situacao": "previsto",
+      "vagas": "não informadas",
+      "salario": "base de R$ 4.108,97 + 30%",
+      "banca": "não definida",
+      "fonte_nome": "Implacável Concursos (site de curso)",
+      "fonte": "https://implacavelconcursos.com.br/concurso-gcm-sao-jose-dos-pinhais-pr/",
+      "nota": "Edital previsto para o 2º semestre de 2027. O concurso aberto hoje na cidade (AOCP) não é o da guarda."
+    }
+  ],
+  "alerta": "O edital de Sengés se contradiz sobre a altura mínima: o item 3.7 pede 1,55 m (mulheres) e 1,60 m (homens), mas o exame antropométrico (item 14.5) elimina abaixo de 1,60 m e 1,65 m. Pergunte à organizadora antes de se inscrever.",
+  "prova_objetiva": {
+    "duracao": "3h30, 60 questões com 4 alternativas",
+    "minimo_total": "mínimo de 50 pontos no total e o mínimo de cada disciplina",
+    "disciplinas": [
+      { "nome": "Língua Portuguesa", "questoes": 10, "peso": "1,65", "total": "16,50", "minimo": "3,30" },
+      { "nome": "Matemática", "questoes": 10, "peso": "1,63", "total": "16,30", "minimo": "3,26" },
+      { "nome": "Conhecimentos Gerais", "questoes": 10, "peso": "1,62", "total": "16,20", "minimo": "3,24" },
+      { "nome": "Conhecimentos Específicos", "questoes": 30, "peso": "1,70", "total": "51,00", "minimo": "13,60" }
+    ]
+  },
+  "taf": {
+    "data": "2027-04-18",
+    "regra": "Somar pelo menos 9 dos 15 pontos, sem zerar nenhum teste.",
+    "testes": [
+      { "nome": "Shuttle run (ir e vir)", "masculino": "5 pts até 11 s · 1 pt de 12,6 a 13,0 s", "feminino": "5 pts até 11,5 s · 1 pt de 13,1 a 13,5 s" },
+      { "nome": "Barra fixa", "masculino": "tração: 5 pts com 12 ou mais · 1 pt com 2", "feminino": "isometria: 5 pts acima de 37,6 s · 1 pt de 7,6 a 15 s" },
+      { "nome": "Corrida de 12 minutos", "masculino": "5 pts com 2.600 m · 1 pt de 1.800 a 1.999 m", "feminino": "5 pts com 2.400 m · 1 pt de 1.600 a 1.799 m" }
+    ]
+  },
+  "conteudo": [
+    {
+      "id": "portugues",
+      "nome": "Língua Portuguesa",
+      "banco": "Português",
+      "topicos": [
+        "Análise e interpretação de texto (ideia central, argumentação, inferências, estrutura)",
+        "Elementos de coesão",
+        "Morfologia: classes gramaticais",
+        "Sintaxe: sujeito, verbos, predicados e vocativo",
+        "Período composto por coordenação e subordinação",
+        "Concordância nominal e verbal",
+        "Uso da crase",
+        "Pontuação",
+        "Acentuação gráfica"
+      ]
+    },
+    {
+      "id": "matematica",
+      "nome": "Matemática",
+      "banco": "Raciocínio lógico",
+      "topicos": [
+        "Operações fundamentais; números naturais, racionais e frações",
+        "Teoria dos conjuntos; MMC e MDC",
+        "Matrizes, determinantes e sistemas lineares",
+        "Números complexos e polinômios",
+        "Raciocínio lógico e problemas",
+        "Equações de 1º e 2º grau; fatoração e potenciação",
+        "Razão, proporção, grandezas proporcionais, regra de três e porcentagem",
+        "Sistema de medidas e média aritmética",
+        "Geometria: forma, perímetro, área, volume e ângulo",
+        "Progressão aritmética, análise combinatória e probabilidade"
+      ]
+    },
+    {
+      "id": "gerais",
+      "nome": "Conhecimentos Gerais",
+      "banco": "",
+      "topicos": [
+        "Aspectos geográficos, históricos, econômicos, sociais e políticos do Brasil, do Paraná e de Sengés",
+        "Atualidades do município, do estado, do Brasil e do mundo",
+        "Lei Orgânica Municipal"
+      ]
+    },
+    {
+      "id": "especificos",
+      "nome": "Conhecimentos Específicos",
+      "banco": "Direito Constitucional",
+      "topicos": [
+        "Direitos e garantias fundamentais (CF, arts. 5º e 6º)",
+        "Poder Executivo: forma e sistema de governo",
+        "Segurança pública (CF, art. 144)",
+        "Lei 10.826/2003, Estatuto do Desarmamento (arts. 6º a 21)",
+        "Estatuto dos Servidores Públicos de Sengés",
+        "Estatuto da Guarda Civil Municipal de Sengés",
+        "Lei 13.022/2014, Estatuto Geral das Guardas Municipais",
+        "Lei 10.741/2003, Estatuto do Idoso (arts. 1º a 7º, direitos, medidas de proteção e crimes)",
+        "Lei 8.069/1990, ECA (arts. 1º a 6º, 103 a 109, 131 a 137, 225 a 244-B e direitos fundamentais)",
+        "Código de Processo Penal: prisão em flagrante (arts. 301 a 310)",
+        "Lei 9.605/1998, crimes ambientais",
+        "Código Penal (arts. 1º a 6º, 13 a 19, 23 a 25, 121 a 129, 146 a 150, 155 a 159, 213-A a 218-C, 312 a 327)",
+        "Declaração Universal dos Direitos Humanos",
+        "Lei 11.343/2006, drogas",
+        "Lei 13.869/2019, abuso de autoridade",
+        "Lei 13.675/2018, SUSP",
+        "Código de Trânsito Brasileiro e resoluções do Contran",
+        "Direção defensiva"
+      ]
+    }
+  ]
+}

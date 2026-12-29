@@ -128,6 +128,19 @@ img{max-width:100%}
 table.mini{width:100%;border-collapse:collapse;font-size:13px}
 table.mini th,table.mini td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
 table.mini th{color:var(--mut);font-weight:700}
+.alerta{border:1px solid #6b5a24;background:rgba(241,181,79,.1);border-radius:14px;padding:11px 13px;font-size:13.5px;margin:10px 0}
+.pill.red{color:var(--red);border-color:#6b2e36}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.swatches button{width:32px;height:32px;border-radius:50%;border:2px solid var(--line)}
+.swatches button.on{border-color:var(--txt);box-shadow:0 0 0 2px var(--blue)}
+.swatches input[type=color]{width:42px;height:34px;border:0;background:none;padding:0}
+.deck{border-left:6px solid var(--blue)}
+.fc{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:230px;
+  border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:22px 18px;margin:12px 0;white-space:pre-wrap;
+  overflow-wrap:anywhere;text-align:center;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.fc small{font-size:11px;font-weight:900;letter-spacing:1px;opacity:.65;margin-bottom:10px;text-transform:uppercase}
+.fc.esq{align-items:flex-start;text-align:left}
+.fc.mini{min-height:120px}
 @media(max-width:400px){.modgrid,.filters{grid-template-columns:1fr}.hero h1{font-size:25px}}
 </style>
 </head>
@@ -150,13 +163,13 @@ const ENEM_BASE = "https://api.enem.dev/v1";
 const KEY = "estuda_ai_v1";
 
 /* ---------- estado local ---------- */
-function fresh(){ return { favoritos:[], respostas:{}, revisao:[], trilhaCheck:{}, simulados:[] }; }
+function fresh(){ return { favoritos:[], respostas:{}, revisao:[], trilhaCheck:{}, simulados:[], baralhos:[] }; }
 function load(){ try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d && typeof d==="object") return Object.assign(fresh(), d); }catch(e){} return fresh(); }
 let S = load();
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 
 /* ---------- dados ---------- */
-const DATA = { concursos:null, questoes:null, provas:null, trilhas:null, bancas:null, fontes:null };
+const DATA = { concursos:null, questoes:null, provas:null, trilhas:null, bancas:null, fontes:null, guardas:null, concursosPR:null };
 async function getJSON(path){ const r = await fetch(path, {cache:"no-cache"}); if(!r.ok) throw new Error(path+" "+r.status); return r.json(); }
 
 /* ---------- util ---------- */
@@ -194,6 +207,9 @@ backBtn.onclick = back;
    HOME
    ============================================================ */
 const MODULES = [
+  ["gmpr","🛡️","Guarda Municipal PR","trilha, prazos e treino"],
+  ["parana","⏳","Paraná: prazos","inscrições que estão encerrando"],
+  ["flashcards","🃏","Flashcards","crie e personalize os seus"],
   ["concursos","🗂️","Concursos abertos","vagas, salários e status"],
   ["provas","📄","Provas & gabaritos","provas anteriores por banca"],
   ["questoes","✍️","Banco de questões","resolva e veja o gabarito"],
@@ -812,7 +828,10 @@ SCREENS.trilhas = {
     if(!d){ root.append(el(`<div class="loading">Trilhas indisponíveis.</div>`)); return; }
     root.append(el(`<div><div class="card"><h2>🧭 Trilhas de estudo</h2>
       <p class="mut small">Marque o que já domina. O progresso fica salvo neste aparelho.</p></div>
+      <div class="card"><h3>🛡️ Guarda Municipal PR</h3><p class="small mut">Sengés com inscrição aberta, conteúdo do edital e treino.</p>
+      <button class="btn primary wide" id="trGm">Abrir trilha</button></div>
       <div id="trList"></div></div>`));
+    $("#trGm").onclick = ()=>go("gmpr");
     const wrap = $("#trList");
     d.trilhas.forEach(t=>{
       const checks = S.trilhaCheck[t.id] || {};
@@ -903,13 +922,426 @@ SCREENS.fontes = {
 };
 
 /* ============================================================
+   PARANÁ: inscrições com prazo
+   ============================================================ */
+function hojeISO(d){ d = d || new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
+function diasAte(iso){ return Math.round((new Date(iso.slice(0,10)+"T00:00:00") - new Date(hojeISO()+"T00:00:00"))/864e5); }
+function dataBR(iso){ return iso ? iso.slice(0,10).split("-").reverse().join("/") : ""; }
+function pillPrazo(fim){
+  const n = diasAte(fim);
+  if(n < 0) return `<span class="pill muted">encerrado</span>`;
+  const t = n===0 ? "encerra hoje" : n===1 ? "encerra amanhã" : `encerra em ${n} dias`;
+  return `<span class="pill ${n<=7?"red":n<=20?"gold":"green"}">${t}</span>`;
+}
+
+SCREENS.parana = {
+  sub:"Paraná: inscrições e prazos",
+  state:{ q:"" },
+  render(){
+    const d = DATA.concursosPR;
+    if(!d){ root.append(el(`<div class="loading">Não consegui carregar os prazos do Paraná.</div>`)); return; }
+    const st = this.state;
+    root.append(el(`
+      <div>
+        <div class="card">
+          <h2>⏳ Paraná: inscrições com prazo</h2>
+          <p class="mut small">Fonte: <a href="${esc(d.fonte.url)}" target="_blank" rel="noopener">${esc(d.fonte.nome)}</a>, atualizado ${daysAgo(d.atualizado_em)}. É um agregador: confirme o prazo no edital.</p>
+          <input class="field" id="prSearch" placeholder="Buscar cidade, órgão ou cargo...">
+        </div>
+        <div id="prList"></div>
+      </div>`));
+    const input = $("#prSearch"); input.value = st.q;
+    const draw = ()=>{
+      const q = norm(st.q);
+      const items = d.concursos.filter(c=> diasAte(c.fim) >= 0 && (!q || norm(`${c.orgao} ${c.cargos} ${c.escolaridade}`).includes(q)));
+      const list = $("#prList");
+      list.innerHTML = `<p class="mut small">${items.length} com inscrição aberta ou anunciada, do prazo mais curto ao mais longo</p>`;
+      items.forEach(c=>{
+        const futuro = c.inicio && diasAte(c.inicio) > 0;
+        list.append(el(`<div class="list-item">
+          <h3>${esc(c.orgao)}</h3>
+          <div class="tags">${pillPrazo(c.fim)}
+            ${futuro?`<span class="pill blue">abre ${dataBR(c.inicio)}</span>`:""}
+            <span class="pill muted">até ${dataBR(c.fim)}</span></div>
+          <p class="small" style="margin:4px 0">${esc(c.resumo_vagas)}</p>
+          <p class="small mut" style="margin:4px 0">${esc([c.cargos, c.escolaridade].filter(Boolean).join(" · "))}</p>
+          <a class="linkbtn" href="${esc(c.link)}" target="_blank" rel="noopener">ver detalhes ↗</a>
+        </div>`));
+      });
+    };
+    input.oninput = ()=>{ st.q = input.value; draw(); };
+    draw();
+  }
+};
+
+/* ============================================================
+   TRILHA: GUARDA MUNICIPAL PR
+   ============================================================ */
+SCREENS.gmpr = {
+  sub:"trilha Guarda Municipal PR",
+  render(){
+    const d = DATA.guardas;
+    if(!d){ root.append(el(`<div class="loading">Não consegui carregar a trilha.</div>`)); return; }
+    const po = d.prova_objetiva;
+    const qs = (DATA.questoes?.questoes || []).filter(q=>q.concurso==="Guarda Municipal");
+    const nomes = d.conteudo.map(c=>c.banco).filter(Boolean);
+    const treino = qs.filter(q=>nomes.includes(q.disciplina));
+    root.append(el(`
+      <div>
+        <div class="card">
+          <h2>🛡️ Guarda Municipal PR</h2>
+          <p class="mut small">Situação conferida em ${dataBR(d.conferido_em)}. O edital e suas retificações valem mais que este resumo.</p>
+        </div>
+        <div id="gmCidades"></div>
+        <div class="alerta">⚠️ ${esc(d.alerta)}</div>
+        <div class="card">
+          <h3>📝 Prova objetiva de Sengés</h3>
+          <p class="mut small">${esc(po.duracao)}; ${esc(po.minimo_total)}.</p>
+          <table class="mini">
+            <tr><th>Disciplina</th><th>Questões</th><th>Peso</th><th>Total</th><th>Mínimo</th></tr>
+            ${po.disciplinas.map(x=>`<tr><td>${esc(x.nome)}</td><td>${x.questoes}</td><td>${x.peso}</td><td>${x.total}</td><td>${x.minimo}</td></tr>`).join("")}
+          </table>
+        </div>
+        <div class="card">
+          <h3>🏃 Teste físico (previsto para ${dataBR(d.taf.data)})</h3>
+          <p class="mut small">${esc(d.taf.regra)}</p>
+          ${d.taf.testes.map(t=>`<p class="small" style="margin:8px 0"><b>${esc(t.nome)}</b><br>Homens: ${esc(t.masculino)}<br>Mulheres: ${esc(t.feminino)}</p>`).join("")}
+        </div>
+        <div class="card">
+          <h3>🎯 Treinar</h3>
+          <p class="mut small">${treino.length} questões reais de Português, Raciocínio lógico e Direito Constitucional da Guarda Municipal de <b>Vitória (FGV)</b>. Ainda não há provas da UniFil no banco.</p>
+          <button class="btn primary wide" id="gmSim">Fazer simulado</button>
+        </div>
+        <div id="gmConteudo"></div>
+      </div>`));
+
+    const cid = $("#gmCidades");
+    d.guardas.forEach(g=>{
+      const aberto = g.situacao==="aberto" && Date.now() < Date.parse(g.inscricao_ate);
+      cid.append(el(`<div class="list-item">
+        <h3>${esc(g.cidade)}</h3>
+        <div class="tags">${g.situacao==="previsto" ? `<span class="pill muted">previsto</span>`
+            : aberto ? pillPrazo(g.inscricao_ate) : `<span class="pill muted">inscrições encerradas</span>`}
+          ${g.inscricao_ate?`<span class="pill muted">até ${dataBR(g.inscricao_ate)} às ${g.inscricao_ate.slice(11,16)}</span>`:""}
+          ${g.prova?`<span class="pill blue">prova ${dataBR(g.prova)}</span>`:""}</div>
+        <p class="small" style="margin:4px 0">Vagas: ${esc(g.vagas)} · ${esc(g.salario)}${g.taxa?` · taxa ${esc(g.taxa)}`:""}</p>
+        <p class="small mut" style="margin:4px 0">Banca: ${esc(g.banca)}. ${esc(g.nota)}</p>
+        <a class="linkbtn" href="${esc(g.fonte)}" target="_blank" rel="noopener">${esc(g.fonte_nome)} ↗</a>
+      </div>`));
+    });
+
+    $("#gmSim").onclick = ()=>{
+      if(!treino.length){ toast("Banco de questões indisponível."); return; }
+      startSession(shuffle(treino).map(toSession), { mode:"simulado", titulo:"Simulado GM PR", corrigirNaHora:false });
+    };
+
+    const wrap = $("#gmConteudo");
+    d.conteudo.forEach(c=>{
+      const key = "gmpr-"+c.id;
+      const checks = S.trilhaCheck[key] || {};
+      const done = c.topicos.filter((_,i)=>checks[i]).length;
+      const doBanco = qs.filter(q=>q.disciplina===c.banco);
+      const card = el(`<div class="card">
+        <div class="row"><h3 class="grow">${esc(c.nome)}</h3><span class="pill ${done===c.topicos.length?"green":"muted"}">${done}/${c.topicos.length}</span></div>
+        <div class="progressbar" style="margin:8px 0"><i style="width:${done/c.topicos.length*100}%"></i></div>
+        <div class="topics"></div>
+        ${doBanco.length?`<button class="btn wide" style="margin-top:10px">✍️ Praticar (${doBanco.length})</button>`:""}
+      </div>`);
+      c.topicos.forEach((top,i)=>{
+        const row = el(`<label class="check"><input type="checkbox" ${checks[i]?"checked":""}><span>${esc(top)}</span></label>`);
+        row.querySelector("input").onchange = e=>{
+          S.trilhaCheck[key] = S.trilhaCheck[key] || {};
+          S.trilhaCheck[key][i] = e.target.checked; save();
+          const y = window.scrollY; render_(); window.scrollTo(0, y);
+        };
+        card.querySelector(".topics").append(row);
+      });
+      const b = card.querySelector("button");
+      if(b) b.onclick = ()=> startSession(shuffle(doBanco).map(toSession), { mode:"treino", titulo:c.nome });
+      wrap.append(card);
+    });
+  }
+};
+
+/* ============================================================
+   FLASHCARDS (criados pelo usuário, salvos neste aparelho)
+   ============================================================ */
+const FC_CORES = ["#1f3a5f","#1f5a46","#5a2a4f","#6a3b1f","#3b2f6b","#7a2230","#f1b54f","#f4f2e9"];
+const FC_FONTES = { sans:"system-ui,sans-serif", serif:"Georgia,serif", mono:"ui-monospace,Consolas,monospace" };
+const FC_TAM = { p:"16px", m:"20px", g:"26px" };
+const FC_DIAS = [0,1,3,7,15,30];   // caixas de revisão espaçada
+
+const novoId = ()=> Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const corValida = c => /^#[0-9a-f]{6}$/i.test(c||"");
+const baralho = id => S.baralhos.find(b=>b.id===id);
+const pendente = c => !c.prox || c.prox <= hojeISO();
+function salvarFC(){
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); return true; }
+  catch(e){ toast("Não consegui salvar: o armazenamento do navegador está cheio ou bloqueado."); return false; }
+}
+function faceHTML(b, card, lado, texto){
+  const cor = corValida(card.cor) ? card.cor : b.cor;
+  const n = parseInt(cor.slice(1),16);
+  const claro = ((n>>16)*299 + ((n>>8)&255)*587 + (n&255)*114)/1000 > 140;
+  return `<div class="fc ${b.alinhar==="esq"?"esq":""}" style="background:${cor};color:${claro?"#151926":"#f7f5ee"};font-size:${FC_TAM[b.tam]||FC_TAM.m};font-family:${FC_FONTES[b.fonte]||FC_FONTES.sans}"><small>${lado}</small>${esc(texto)}</div>`;
+}
+function seletorCor(box, valor, semCor, onPick){
+  const draw = ()=>{
+    box.innerHTML = "";
+    if(semCor){
+      const x = el(`<button type="button" title="cor do baralho" class="${valor?"":"on"}" style="background:transparent">∅</button>`);
+      x.onclick = ()=>{ valor=""; onPick(valor); draw(); };
+      box.append(x);
+    }
+    FC_CORES.forEach(c=>{
+      const b = el(`<button type="button" title="${c}" class="${valor===c?"on":""}" style="background:${c}"></button>`);
+      b.onclick = ()=>{ valor=c; onPick(c); draw(); };
+      box.append(b);
+    });
+    const livre = el(`<input type="color" title="outra cor">`);
+    livre.value = corValida(valor) ? valor : FC_CORES[0];
+    livre.onchange = ()=>{ valor=livre.value; onPick(valor); draw(); };
+    box.append(livre);
+  };
+  draw();
+}
+function limparBaralho(o){
+  if(!o || typeof o!=="object" || !Array.isArray(o.cards)) return null;
+  const s = (v,n)=> String(v==null?"":v).slice(0,n);
+  return {
+    id: novoId(), nome: s(o.nome,60) || "Baralho importado", icone: s(o.icone,4) || "🃏",
+    cor: corValida(o.cor) ? o.cor : FC_CORES[0],
+    tam: FC_TAM[o.tam] ? o.tam : "m", fonte: FC_FONTES[o.fonte] ? o.fonte : "sans",
+    alinhar: o.alinhar==="esq" ? "esq" : "centro",
+    cards: o.cards.slice(0,2000).filter(c=>c && c.frente && c.verso)
+      .map(c=>({ id:novoId(), frente:s(c.frente,1000), verso:s(c.verso,2000), cor: corValida(c.cor)?c.cor:"", caixa:0, prox:"" }))
+  };
+}
+
+SCREENS.flashcards = {
+  sub:"seus flashcards",
+  cor: FC_CORES[0],
+  render(){
+    root.append(el(`
+      <div>
+        <div class="card">
+          <h2>🃏 Flashcards</h2>
+          <p class="mut small">Crie seus baralhos. Eles ficam salvos só neste navegador: exporte para ter uma cópia ou levar para outro aparelho.</p>
+          <input class="field" id="fcNome" maxlength="60" placeholder="Nome do novo baralho (ex.: ECA, Crase)">
+          <div class="swatches" id="fcCor"></div>
+          <button class="btn primary wide" id="fcCriar">Criar baralho</button>
+          <label class="btn wide ghost" style="display:block;text-align:center;margin-top:8px">Importar baralho (.json)
+            <input type="file" id="fcImp" accept=".json,application/json" class="hidden"></label>
+        </div>
+        <div id="fcList"></div>
+      </div>`));
+    seletorCor($("#fcCor"), this.cor, false, c=> this.cor=c);
+    $("#fcCriar").onclick = ()=>{
+      const nome = $("#fcNome").value.trim();
+      if(!nome){ toast("Dê um nome ao baralho."); return; }
+      const b = { id:novoId(), nome, icone:"🃏", cor:this.cor, tam:"m", fonte:"sans", alinhar:"centro", cards:[] };
+      S.baralhos.push(b); salvarFC();
+      SCREENS.baralho.id = b.id; SCREENS.baralho.edit = null; go("baralho");
+    };
+    $("#fcImp").onchange = async e=>{
+      const f = e.target.files[0]; if(!f) return;
+      let b = null;
+      try{ b = limparBaralho(JSON.parse(await f.text())); }catch(err){}
+      if(!b){ toast("Arquivo de baralho inválido."); return; }
+      S.baralhos.push(b); salvarFC(); render_();
+    };
+    const list = $("#fcList");
+    if(!S.baralhos.length) list.innerHTML = `<p class="mut small">Nenhum baralho ainda.</p>`;
+    S.baralhos.forEach(b=>{
+      const due = b.cards.filter(pendente).length;
+      const it = el(`<div class="list-item deck" style="cursor:pointer" role="button" tabindex="0">
+        <h3>${esc(b.icone)} ${esc(b.nome)}</h3>
+        <div class="tags"><span class="pill muted">${b.cards.length} cartões</span><span class="pill ${due?"gold":"green"}">${due} para hoje</span></div>
+      </div>`);
+      it.style.borderLeftColor = b.cor;
+      it.onclick = ()=>{ SCREENS.baralho.id = b.id; SCREENS.baralho.edit = null; go("baralho"); };
+      it.onkeydown = e=>{ if(e.key==="Enter") it.onclick(); };
+      list.append(it);
+    });
+  }
+};
+
+SCREENS.baralho = {
+  sub:"editar baralho",
+  id:null, edit:null,
+  render(){
+    const b = baralho(this.id);
+    if(!b){ root.append(el(`<div class="loading">Baralho não encontrado.</div>`)); return; }
+    const due = b.cards.filter(pendente).length;
+    const atual = b.cards.find(c=>c.id===this.edit);
+    root.append(el(`
+      <div>
+        <div class="card">
+          <h2>${esc(b.icone)} ${esc(b.nome)}</h2>
+          <button class="btn primary wide" id="bEstudar" ${due?"":"disabled"}>Estudar ${due} de hoje</button>
+          <button class="btn wide" id="bTodos" style="margin-top:8px" ${b.cards.length?"":"disabled"}>Estudar todos (${b.cards.length})</button>
+          <label class="row small mut" style="margin-top:8px"><input type="checkbox" id="bInv" style="margin-right:8px"> perguntar pelo verso (invertido)</label>
+        </div>
+
+        <div class="card">
+          <h3 id="cTit">${atual?"Editar cartão":"Novo cartão"}</h3>
+          <textarea class="field" id="cFrente" rows="2" maxlength="1000" placeholder="Frente (pergunta)"></textarea>
+          <textarea class="field" id="cVerso" rows="3" maxlength="2000" placeholder="Verso (resposta)" style="margin-top:8px"></textarea>
+          <p class="mut small" style="margin:8px 0 0">Cor deste cartão (∅ usa a do baralho)</p>
+          <div class="swatches" id="cCor"></div>
+          <div id="cPrev"></div>
+          <div class="row">
+            <button class="btn primary grow" id="cSalvar">${atual?"Salvar":"Adicionar"}</button>
+            ${atual?`<button class="btn" id="cCancel">Cancelar</button>`:""}
+          </div>
+          <details style="margin-top:12px"><summary class="small mut">Colar vários de uma vez</summary>
+            <textarea class="field" id="cLote" rows="4" placeholder="uma linha por cartão: frente ; verso" style="margin-top:8px"></textarea>
+            <button class="btn wide" id="cLoteOk" style="margin-top:8px">Adicionar todos</button>
+          </details>
+        </div>
+
+        <div class="card">
+          <h3>🎨 Personalizar o baralho</h3>
+          <div class="row"><input class="field" id="bIcone" maxlength="4" style="width:70px;text-align:center" title="emoji"><input class="field grow" id="bNome" maxlength="60" title="nome"></div>
+          <div class="swatches" id="bCor"></div>
+          <div class="filters">
+            <select class="field" id="bTam"><option value="p">Letra pequena</option><option value="m">Letra média</option><option value="g">Letra grande</option></select>
+            <select class="field" id="bFonte"><option value="sans">Fonte padrão</option><option value="serif">Fonte com serifa</option><option value="mono">Fonte mono</option></select>
+            <select class="field" id="bAlinhar"><option value="centro">Texto centralizado</option><option value="esq">Texto à esquerda</option></select>
+          </div>
+          <button class="btn wide" id="bExp" style="margin-top:10px">Exportar baralho (.json)</button>
+          <button class="btn wide ghost" id="bDel" style="margin-top:8px;color:var(--red)">Excluir baralho</button>
+        </div>
+        <div id="cList"></div>
+      </div>`));
+
+    const frente=$("#cFrente"), verso=$("#cVerso");
+    const rascunho = atual ? { frente:atual.frente, verso:atual.verso, cor:atual.cor } : { frente:"", verso:"", cor:"" };
+    frente.value = rascunho.frente; verso.value = rascunho.verso;
+    const previa = ()=>{ $("#cPrev").innerHTML = faceHTML(b, rascunho, "prévia", frente.value || "Sua pergunta aparece assim"); };
+    frente.oninput = previa;
+    seletorCor($("#cCor"), rascunho.cor, true, c=>{ rascunho.cor=c; previa(); });
+    previa();
+
+    const redesenhar = ()=>{ const y=window.scrollY; render_(); window.scrollTo(0,y); };
+    $("#cSalvar").onclick = ()=>{
+      const f = frente.value.trim(), v = verso.value.trim();
+      if(!f || !v){ toast("Preencha a frente e o verso."); return; }
+      if(atual){ Object.assign(atual, { frente:f, verso:v, cor:rascunho.cor }); this.edit=null; }
+      else b.cards.push({ id:novoId(), frente:f, verso:v, cor:rascunho.cor, caixa:0, prox:"" });
+      if(salvarFC()){ redesenhar(); toast("Cartão salvo."); }
+    };
+    if(atual) $("#cCancel").onclick = ()=>{ this.edit=null; redesenhar(); };
+    $("#cLoteOk").onclick = ()=>{
+      let n = 0;
+      $("#cLote").value.split("\n").forEach(l=>{
+        const i = l.indexOf(";"); if(i<0) return;
+        const f = l.slice(0,i).trim().slice(0,1000), v = l.slice(i+1).trim().slice(0,2000);
+        if(f && v){ b.cards.push({ id:novoId(), frente:f, verso:v, cor:"", caixa:0, prox:"" }); n++; }
+      });
+      if(!n){ toast("Use o formato: frente ; verso"); return; }
+      if(salvarFC()){ redesenhar(); toast(`${n} cartões adicionados.`); }
+    };
+
+    const nome=$("#bNome"), icone=$("#bIcone");
+    nome.value=b.nome; icone.value=b.icone;
+    nome.onchange = ()=>{ b.nome = nome.value.trim() || b.nome; salvarFC(); redesenhar(); };
+    icone.onchange = ()=>{ b.icone = icone.value.trim() || "🃏"; salvarFC(); redesenhar(); };
+    seletorCor($("#bCor"), b.cor, false, c=>{ b.cor=c; salvarFC(); previa(); });
+    [["#bTam","tam"],["#bFonte","fonte"],["#bAlinhar","alinhar"]].forEach(([sel,k])=>{
+      $(sel).value = b[k]; $(sel).onchange = e=>{ b[k]=e.target.value; salvarFC(); previa(); };
+    });
+    $("#bExp").onclick = ()=>{
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(b,null,2)], {type:"application/json"}));
+      a.download = `baralho-${norm(b.nome).replace(/[^a-z0-9]+/g,"-") || "flashcards"}.json`;
+      a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+    };
+    $("#bDel").onclick = ()=>{
+      if(!confirm(`Excluir o baralho "${b.nome}" e seus ${b.cards.length} cartões?`)) return;
+      S.baralhos = S.baralhos.filter(x=>x.id!==b.id); salvarFC(); back();
+    };
+
+    const estudar = todos=>{
+      const cards = b.cards.filter(c=> todos || pendente(c));
+      if(!cards.length) return;
+      SCREENS.estudo.s = { bid:b.id, fila:shuffle(cards).map(c=>c.id), virado:false, inv:$("#bInv").checked, total:cards.length, acertos:0, erros:0 };
+      go("estudo");
+    };
+    $("#bEstudar").onclick = ()=>estudar(false);
+    $("#bTodos").onclick = ()=>estudar(true);
+
+    const list = $("#cList");
+    b.cards.slice().reverse().forEach(c=>{
+      const it = el(`<div class="list-item deck">
+        <p style="margin:0;font-weight:800;white-space:pre-wrap">${esc(c.frente)}</p>
+        <p class="small mut" style="margin:6px 0;white-space:pre-wrap">${esc(c.verso)}</p>
+        <div class="row"><span class="mut small grow">caixa ${c.caixa||0} de 5</span>
+          <button class="btn" data-a="ed">Editar</button><button class="btn" data-a="del">Excluir</button></div>
+      </div>`);
+      it.style.borderLeftColor = corValida(c.cor) ? c.cor : b.cor;
+      it.querySelector('[data-a="ed"]').onclick = ()=>{ this.edit=c.id; render_(); };
+      it.querySelector('[data-a="del"]').onclick = ()=>{
+        if(!confirm("Excluir este cartão?")) return;
+        b.cards = b.cards.filter(x=>x.id!==c.id); if(this.edit===c.id) this.edit=null;
+        salvarFC(); redesenhar();
+      };
+      list.append(it);
+    });
+  }
+};
+
+SCREENS.estudo = {
+  sub:"estudando flashcards",
+  s:null,
+  render(){
+    const s = this.s, b = s && baralho(s.bid);
+    if(!b){ root.append(el(`<div class="loading">Sessão encerrada.</div>`)); return; }
+    const card = b.cards.find(c=>c.id===s.fila[0]);
+    if(!card){
+      root.append(el(`<div class="result"><div class="big">🎉</div><h2>Fim da sessão</h2>
+        <p class="mut">${s.total} cartões · ${s.acertos} acertos · respostas erradas: ${s.erros}</p>
+        <button class="btn primary wide" id="eVoltar">Voltar ao baralho</button></div>`));
+      $("#eVoltar").onclick = back;
+      return;
+    }
+    const pergunta = s.inv ? card.verso : card.frente, resposta = s.inv ? card.frente : card.verso;
+    root.append(el(`<div>
+      <p class="mut small">${esc(b.icone)} ${esc(b.nome)} · faltam ${s.fila.length}</p>
+      <div id="eCard" role="button" tabindex="0" style="cursor:pointer">${faceHTML(b, card, s.virado?"resposta":"pergunta", s.virado?resposta:pergunta)}</div>
+      ${s.virado
+        ? `<div class="ce"><button id="eErrei" class="bad">Errei</button><button id="eAcertei" class="ok">Acertei</button></div>`
+        : `<button class="btn primary wide" id="eVirar">Virar cartão</button>`}
+    </div>`));
+    const virar = ()=>{ s.virado=!s.virado; render_(); };
+    $("#eCard").onclick = virar;
+    $("#eCard").onkeydown = e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); virar(); } };
+    if(!s.virado){ $("#eVirar").onclick = virar; return; }
+    const responder = acertou=>{
+      s.fila.shift(); s.virado=false;
+      if(acertou){
+        card.caixa = Math.min(5, (card.caixa||0)+1);
+        const d = new Date(); d.setDate(d.getDate()+FC_DIAS[card.caixa]); card.prox = hojeISO(d);
+        s.acertos++;
+      } else {
+        card.caixa = 0; card.prox = ""; s.erros++; s.fila.push(card.id);
+      }
+      salvarFC(); render_();
+    };
+    $("#eErrei").onclick = ()=>responder(false);
+    $("#eAcertei").onclick = ()=>responder(true);
+  }
+};
+
+/* ============================================================
    BOOT
    ============================================================ */
 async function boot(){
   root.append(el(`<div class="loading">Carregando dados…</div>`));
   const jobs = {
     concursos:"data/concursos.json", questoes:"data/questoes.json", provas:"data/provas.json",
-    trilhas:"data/trilhas.json", bancas:"data/bancas.json", fontes:"data/fontes-apis.json"
+    trilhas:"data/trilhas.json", bancas:"data/bancas.json", fontes:"data/fontes-apis.json",
+    guardas:"data/guardas_pr.json", concursosPR:"data/concursos_pr.json"
   };
   await Promise.all(Object.entries(jobs).map(async ([k,p])=>{
     try{ DATA[k] = await getJSON(p); }catch(e){ console.warn("falhou",p,e); DATA[k]=null; }
