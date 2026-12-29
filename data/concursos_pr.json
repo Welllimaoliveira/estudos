@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-29T12:22:53.570035+00:00",
+  "atualizado_em": "2026-12-29T17:11:15.788784+00:00",
   "fonte": {
     "nome": "PCI Concursos",
     "url": "https://www.pciconcursos.com.br/concursos/sul/"
@@ -195,6 +195,15 @@
       "fim": "2027-01-12"
     },
     {
+      "orgao": "Prefeitura de Mandaguaçu",
+      "link": "https://www.pciconcursos.com.br/noticias/prefeitura-de-mandaguacu-pr-abre-concurso-publico-com-111-vagas-imediatas",
+      "resumo_vagas": "111 vagas até R$ 5.250,80",
+      "cargos": "Vários Cargos",
+      "escolaridade": "Fundamental Incompleto / Fundamental / Médio / Magistério / Superior",
+      "inicio": "",
+      "fim": "2027-01-12"
+    },
+    {
       "orgao": "IFPR - Instituto Federal de Educação, Ciência e Tecnologia do Paraná",
       "link": "https://www.pciconcursos.com.br/noticias/ifpr-pr-abre-processo-seletivo-para-professor-substituto-de-engenharia-de-pesca-e-areas-afins",
       "resumo_vagas": "1 vaga até R$ 8.340,33",
@@ -348,6 +357,24 @@
       "fim": "2027-01-25"
     },
     {
+      "orgao": "Prefeitura de Mandaguaçu",
+      "link": "https://www.pciconcursos.com.br/noticias/prefeitura-de-mandaguacu-pr-abre-concurso-com-20-vagas-para-guarda-civil-municipal",
+      "resumo_vagas": "20 vagas até R$ 2.500,00",
+      "cargos": "Guarda Civil Municipal",
+      "escolaridade": "Ensino Médio",
+      "inicio": "",
+      "fim": "2027-01-26"
+    },
+    {
+      "orgao": "Prefeitura de Mandaguaçu",
+      "link": "https://www.pciconcursos.com.br/noticias/prefeitura-de-mandaguacu-pr-abre-concurso-publico-para-todos-os-niveis-de-escolaridade",
+      "resumo_vagas": "49 vagas até R$ 9.354,62",
+      "cargos": "Vários Cargos",
+      "escolaridade": "Fundamental Incompleto / Médio / Técnico / Superior",
+      "inicio": "",
+      "fim": "2027-01-27"
+    },
+    {
       "orgao": "IFPR - Instituto Federal do Paraná",
       "link": "https://www.pciconcursos.com.br/noticias/ifpr-pr-abre-selecao-para-professor-visitante-em-barracao",
       "resumo_vagas": "1 vaga até R$ 8.340,33",
@@ -381,6 +408,15 @@
       "cargos": "Vários Cargos",
       "escolaridade": "Fundamental / Médio / Técnico / Superior",
       "inicio": "2027-01-01",
+      "fim": "2027-01-31"
+    },
+    {
+      "orgao": "Prefeitura de Formosa do Oeste",
+      "link": "https://www.pciconcursos.com.br/noticias/prefeitura-de-formosa-do-oeste-pr-abre-concurso-publico-com-23-vagas-e-salarios-de-ate-15484",
+      "resumo_vagas": "23 vagas até R$ 15.484,61",
+      "cargos": "Vários Cargos",
+      "escolaridade": "Fundamental Incompleto / Fundamental / Médio / Técnico / Superior",
+      "inicio": "",
       "fim": "2027-01-31"
     },
     {
