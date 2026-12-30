@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-30T01:51:24.555180+00:00",
+  "atualizado_em": "2026-12-30T16:57:42.321523+00:00",
   "fonte": {
     "nome": "PCI Concursos",
     "url": "https://www.pciconcursos.com.br/concursos/sul/"
@@ -285,6 +285,15 @@
       "fim": "2027-01-15"
     },
     {
+      "orgao": "Prefeitura de Diamante D'Oeste",
+      "link": "https://www.pciconcursos.com.br/noticias/prefeitura-de-diamante-doeste-pr-abre-processo-seletivo-para-professores-substitutos",
+      "resumo_vagas": "Professor",
+      "cargos": "Médio / Superior",
+      "escolaridade": "",
+      "inicio": "2027-01-06",
+      "fim": "2027-01-15"
+    },
+    {
       "orgao": "IFPR - Instituto Federal do Paraná",
       "link": "https://www.pciconcursos.com.br/noticias/ifpr-abre-selecao-para-professor-visitante-de-biologia-em-ivaipora",
       "resumo_vagas": "1 vaga até R$ 6.157,29",
@@ -328,6 +337,15 @@
       "escolaridade": "Superior",
       "inicio": "2027-01-06",
       "fim": "2027-01-21"
+    },
+    {
+      "orgao": "Prefeitura de Icaraíma",
+      "link": "https://www.pciconcursos.com.br/noticias/prefeitura-de-icaraima-pr-abre-processo-seletivo-com-salarios-de-ate-4937",
+      "resumo_vagas": "4 vagas até R$ 4.937,13",
+      "cargos": "Vários Cargos",
+      "escolaridade": "Médio / Técnico / Superior",
+      "inicio": "2027-01-06",
+      "fim": "2027-01-22"
     },
     {
       "orgao": "IFPR - Instituto Federal de Educação, Ciência e Tecnologia do Paraná",
@@ -425,7 +443,7 @@
       "resumo_vagas": "69 vagas até R$ 14.000,00",
       "cargos": "Vários Cargos",
       "escolaridade": "Fundamental / Médio / Técnico / Superior",
-      "inicio": "2026-12-30",
+      "inicio": "",
       "fim": "2027-02-01"
     },
     {
@@ -434,7 +452,7 @@
       "resumo_vagas": "Vagas até R$ 2.525,15",
       "cargos": "Auxiliar Administrativo, Auxiliar de Serviços Gerais, Encanador",
       "escolaridade": "Fundamental / Médio",
-      "inicio": "2026-12-30",
+      "inicio": "",
       "fim": "2027-02-01"
     },
     {
