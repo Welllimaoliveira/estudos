@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-29T17:11:15.788784+00:00",
+  "atualizado_em": "2026-12-30T01:51:24.555180+00:00",
   "fonte": {
     "nome": "PCI Concursos",
     "url": "https://www.pciconcursos.com.br/concursos/sul/"
@@ -454,6 +454,15 @@
       "escolaridade": "Médio / Técnico / Superior",
       "inicio": "",
       "fim": "2027-02-03"
+    },
+    {
+      "orgao": "Prefeitura de Cafelândia",
+      "link": "https://www.pciconcursos.com.br/noticias/prefeitura-de-cafelandia-pr-abre-concurso-publico-com-166-vagas-e-salarios-de-ate-26-mil",
+      "resumo_vagas": "166 vagas + CR até R$ 26.563,08",
+      "cargos": "Vários Cargos",
+      "escolaridade": "Alfabetizado / Fundamental / Médio / Técnico / Superior",
+      "inicio": "2027-01-07",
+      "fim": "2027-02-04"
     },
     {
       "orgao": "UTFPR - Universidade Tecnológica Federal do Paraná",
