@@ -1,19 +1,10 @@
 {
-  "atualizado_em": "2027-01-01T01:53:32.794923+00:00",
+  "atualizado_em": "2027-01-01T17:19:27.808366+00:00",
   "fonte": {
     "nome": "PCI Concursos",
     "url": "https://www.pciconcursos.com.br/concursos/sul/"
   },
   "concursos": [
-    {
-      "orgao": "CAU/PR - Conselho de Arquitetura e Urbanismo do Paraná",
-      "link": "https://www.pciconcursos.com.br/noticias/cau-pr-abre-selecao-de-jovem-aprendiz-para-atuacao-em-curitiba",
-      "resumo_vagas": "2 vagas até R$ 1.068,45",
-      "cargos": "Jovem aprendiz",
-      "escolaridade": "Ensino Médio",
-      "inicio": "",
-      "fim": "2026-12-31"
-    },
     {
       "orgao": "Fundação HUTec",
       "link": "https://www.pciconcursos.com.br/noticias/hutec-pr-abre-processo-seletivo-para-cadastro-de-reserva-em-londrina",
@@ -425,7 +416,7 @@
       "resumo_vagas": "10 vagas até R$ 27.645,07",
       "cargos": "Vários Cargos",
       "escolaridade": "Fundamental / Médio / Técnico / Superior",
-      "inicio": "2027-01-01",
+      "inicio": "",
       "fim": "2027-01-31"
     },
     {

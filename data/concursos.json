@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2027-01-01T01:53:31.999721+00:00",
+  "atualizado_em": "2027-01-01T17:19:26.685174+00:00",
   "fontes": [
     {
       "nome": "Concursos no Brasil",
@@ -12,6 +12,21 @@
   ],
   "total": 120,
   "concursos": [
+    {
+      "id": "64e6852dc463",
+      "titulo": "TRT 2 SP abre inscrições para processo seletivo emergencial 2027",
+      "orgao": "TRT 2 SP",
+      "uf": "",
+      "status": "aberto",
+      "nivel": "",
+      "vagas": null,
+      "salario": "",
+      "resumo": "O Tribunal Regional do Trabalho da 2ª Região oferece vagas em São Paulo, Osasco, Baixada Santista e Guarulhos",
+      "link": "https://jcconcursos.uol.com.br/noticia/empregos/trt-2-sp-abre-inscricoes-para-processo-seletivo-emergencial-2027-147382",
+      "fonte": "JC Concursos",
+      "data": "2027-01-01T15:03:10+00:00",
+      "tem_edital": false
+    },
     {
       "id": "1e3c30257f9e",
       "titulo": "Processo seletivo Machacalis, MG: Prefeitura publica edital",
@@ -1796,21 +1811,6 @@
       "fonte": "JC Concursos",
       "data": "2026-12-29T11:14:00+00:00",
       "tem_edital": false
-    },
-    {
-      "id": "5cc2cd28a5ff",
-      "titulo": "Concurso Prefeitura de Guarujá SP: nova seleção em breve para todos os níveis",
-      "orgao": "Prefeitura de Guarujá SP",
-      "uf": "",
-      "status": "aberto",
-      "nivel": "",
-      "vagas": null,
-      "salario": "",
-      "resumo": "Concurso Prefeitura de Guarujá SP (Prefeitura de Guarujá) está em fase de escolha da banca organizadora; novo edital em breve",
-      "link": "https://jcconcursos.uol.com.br/noticia/concursos/concurso-prefeitura-de-guaruja-sp-nova-selecao-em-breve-para-todos-os-niveis-147338",
-      "fonte": "JC Concursos",
-      "data": "2026-12-29T11:01:13+00:00",
-      "tem_edital": true
     }
   ]
 }
