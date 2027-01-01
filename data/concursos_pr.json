@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-31T17:07:57.922958+00:00",
+  "atualizado_em": "2027-01-01T01:53:32.794923+00:00",
   "fonte": {
     "nome": "PCI Concursos",
     "url": "https://www.pciconcursos.com.br/concursos/sul/"
@@ -337,6 +337,15 @@
       "escolaridade": "Médio / Técnico / Superior",
       "inicio": "2027-01-06",
       "fim": "2027-01-22"
+    },
+    {
+      "orgao": "UTFPR - Universidade Tecnológica Federal do Paraná",
+      "link": "https://www.pciconcursos.com.br/noticias/utfpr-pr-processo-seletivo-abre-vaga-para-professor-com-salario-de-ate-8340",
+      "resumo_vagas": "1 vaga até R$ 8.340,33",
+      "cargos": "Professor substituto",
+      "escolaridade": "Superior",
+      "inicio": "2027-01-04",
+      "fim": "2027-01-24"
     },
     {
       "orgao": "IFPR - Instituto Federal de Educação, Ciência e Tecnologia do Paraná",
